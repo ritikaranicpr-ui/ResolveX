@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResolveX | Student Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="dashboard-page">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-logo">ResolveX<span>.</span></div>
+
+        <p class="sidebar-heading">STUDENT MENU</p>
+
+        <a href="#overview" class="sidebar-link active">🏠 Dashboard</a>
+        <a href="#submit" class="sidebar-link">📝 Submit Complaint</a>
+        <a href="#my-complaints" class="sidebar-link">📋 My Complaints</a>
+        <a href="index.html" class="sidebar-link">🌐 Home</a>
+
+        <a href="login.html" class="sidebar-link logout-link">↪ Logout</a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <h2>Student Dashboard</h2>
+            <p>Manage your college complaints here.</p>
+          </div>
+
+          <div class="profile-info">
+            <div class="profile-avatar">S</div>
+            <div>
+              <strong>Student</strong>
+              <small>Student Account</small>
+            </div>
+          </div>
+        </header>
+
+        <!-- Overview -->
+        <section id="overview">
+          <h2 class="section-title">Dashboard Overview</h2>
+
+          <div class="stats-container">
+            <div class="stat-card blue-card">
+              <span>📋</span>
+              <p>Total Complaints</p>
+              <h2 id="studentTotal">0</h2>
+            </div>
+
+            <div class="stat-card orange-card">
+              <span>⏳</span>
+              <p>Pending Complaints</p>
+              <h2 id="studentPending">0</h2>
+            </div>
+
+            <div class="stat-card green-card">
+              <span>✅</span>
+              <p>Resolved Complaints</p>
+              <h2 id="studentResolved">0</h2>
+            </div>
+          </div>
+        </section>
+
+        <!-- Submit Complaint -->
+        <section id="submit" class="dashboard-panel">
+          <h2 class="section-title">Submit New Complaint</h2>
+
+          <form id="complaintForm">
+            <div class="dashboard-form-grid">
+              <div class="form-group">
+                <label for="complaintTitle">Complaint Title</label>
+                <input
+                  type="text"
+                  id="complaintTitle"
+                  placeholder="Enter complaint title"
+                  required
+                  maxlength="100"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="complaintCategory">Category</label>
+                <select id="complaintCategory" required>
+                  <option value="">Select Category</option>
+                  <option value="Academic">Academic</option>
+                  <option value="Infrastructure">Infrastructure</option>
+                  <option value="Examination">Examination</option>
+                  <option value="Hostel">Hostel</option>
+                  <option value="Library">Library</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="complaintDescription">Description</label>
+                <textarea
+                  id="complaintDescription"
+                  rows="5"
+                  placeholder="Explain your complaint..."
+                  required
+                  maxlength="1000"
+                ></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="dashboard-submit">
+              Submit Complaint
+            </button>
+
+            <p id="complaintMessage" class="form-message"></p>
+          </form>
+        </section>
+
+        <!-- Complaint History -->
+        <section id="my-complaints" class="dashboard-panel">
+          <h2 class="section-title">My Complaint History</h2>
+
+          <div class="table-wrapper">
+            <table class="complaint-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Admin Remarks</th>
+                </tr>
+              </thead>
+
+              <tbody id="studentComplaintTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="dashboard-footer">
+          © 2026 Online Complaint Management System
+        </footer>
+      </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

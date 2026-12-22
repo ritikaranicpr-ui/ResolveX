@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResolveX | Login</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="auth-page">
+    <div class="auth-container">
+      <div class="auth-brand">
+        <a href="index.html" class="auth-logo">ResolveX<span>.</span></a>
+        <h1>Welcome Back!</h1>
+        <p>
+          Login to your account to submit complaints and track their progress.
+        </p>
+
+        <div class="auth-decoration">📋</div>
+        <h3>Your Voice Matters</h3>
+        <p>We are here to listen and help you.</p>
+      </div>
+
+      <div class="auth-form-section">
+        <a href="index.html" class="back-home">← Back to Home</a>
+
+        <h2>Login to ResolveX</h2>
+        <p class="form-subtitle">Enter your account details below.</p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginRole">Login As</label>
+            <select id="loginRole" required>
+              <option value="">Select Role</option>
+              <option value="STUDENT">Student</option>
+              <option value="ADMIN">Admin</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Enter your password"
+              minlength="8"
+              required
+            />
+          </div>
+
+          <button type="submit" class="auth-submit">Login</button>
+
+          <p id="loginMessage" class="form-message" role="status"></p>
+        </form>
+
+        <p class="auth-switch">
+          Don't have an account?
+          <a href="register.html">Register Now</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+  </body>
+</html>

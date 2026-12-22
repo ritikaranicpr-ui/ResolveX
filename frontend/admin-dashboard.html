@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResolveX | Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">ResolveX<span>.</span></div>
+
+            <p class="sidebar-heading">ADMIN MENU</p>
+
+            <a href="#admin-overview" class="sidebar-link active">
+                🏠 Dashboard
+            </a>
+
+            <a href="#all-complaints" class="sidebar-link">
+                📋 All Complaints
+            </a>
+
+            <a href="index.html" class="sidebar-link">
+                🌐 Home
+            </a>
+
+            <a href="login.html" class="sidebar-link logout-link">
+                ↪ Logout
+            </a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <h2>Admin Dashboard</h2>
+                    <p>Manage and monitor student complaints.</p>
+                </div>
+
+                <div class="profile-info">
+                    <div class="profile-avatar admin-avatar">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Admin Account</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Statistics -->
+            <section id="admin-overview">
+
+                <h2 class="section-title">Overview</h2>
+
+                <div class="stats-container">
+
+                    <div class="stat-card blue-card">
+                        <span>📋</span>
+                        <p>Total Complaints</p>
+                        <h2 id="adminTotal">0</h2>
+                    </div>
+
+                    <div class="stat-card orange-card">
+                        <span>⏳</span>
+                        <p>Pending</p>
+                        <h2 id="adminPending">0</h2>
+                    </div>
+
+                    <div class="stat-card purple-card">
+                        <span>🔄</span>
+                        <p>In Progress</p>
+                        <h2 id="adminInProgress">0</h2>
+                    </div>
+
+                    <div class="stat-card green-card">
+                        <span>✅</span>
+                        <p>Resolved</p>
+                        <h2 id="adminResolved">0</h2>
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="filter-section">
+    <input
+        type="text"
+        id="complaintSearch"
+        placeholder="Search by title or student name"
+    >
+
+    <select id="statusFilter">
+        <option value="All">All Status</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+        <option value="Rejected">Rejected</option>
+    </select>
+</div>
+
+            <!-- Manage Complaints -->
+            <section id="all-complaints" class="dashboard-panel">
+
+                <h2 class="section-title">Manage Student Complaints</h2>
+
+                <div class="admin-filters">
+
+                    <input
+                        type="text"
+                        id="adminSearch"
+                        placeholder="Search by title or student..."
+                    >
+
+                    <select id="adminStatusFilter">
+                        <option value="All">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="complaint-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Admin Remarks</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminComplaintTable">
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <p id="adminMessage" class="form-message"></p>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                © 2026 Online Complaint Management System
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
